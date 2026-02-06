@@ -1,0 +1,1636 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SocialBook - Connect with friends and the world</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #1877f2;
+            --primary-dark: #166fe5;
+            --secondary: #42b72a;
+            --bg-primary: #ffffff;
+            --bg-secondary: #f0f2f5;
+            --bg-tertiary: #e4e6eb;
+            --text-primary: #050505;
+            --text-secondary: #65676b;
+            --border: #ced0d4;
+            --hover: #f0f2f5;
+            --shadow: rgba(0, 0, 0, 0.1);
+            --overlay: rgba(0, 0, 0, 0.6);
+        }
+
+        body {
+            font-family: 'Outfit', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background-color: var(--bg-secondary);
+            overflow-x: hidden;
+        }
+
+        /* Login Page */
+        .login-page {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 20px;
+        }
+
+        .login-container {
+            display: flex;
+            align-items: center;
+            gap: 100px;
+            max-width: 1000px;
+            width: 100%;
+        }
+
+        .login-left h1 {
+            font-size: 64px;
+            font-weight: 700;
+            color: white;
+            margin-bottom: 16px;
+            text-shadow: 2px 2px 10px rgba(0,0,0,0.2);
+        }
+
+        .login-left p {
+            font-size: 28px;
+            color: rgba(255,255,255,0.95);
+            font-weight: 300;
+        }
+
+        .login-box {
+            background: white;
+            padding: 24px;
+            border-radius: 16px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+            width: 100%;
+            max-width: 400px;
+            animation: slideIn 0.5s ease-out;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .login-box input {
+            width: 100%;
+            padding: 14px 16px;
+            margin-bottom: 12px;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            font-size: 17px;
+            font-family: inherit;
+            outline: none;
+            transition: border-color 0.2s;
+        }
+
+        .login-box input:focus {
+            border-color: var(--primary);
+        }
+
+        .login-btn {
+            width: 100%;
+            padding: 14px;
+            background: var(--primary);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 20px;
+            font-weight: 600;
+            cursor: pointer;
+            margin-top: 12px;
+            transition: background 0.2s;
+            font-family: inherit;
+        }
+
+        .login-btn:hover {
+            background: var(--primary-dark);
+        }
+
+        .divider {
+            text-align: center;
+            margin: 20px 0;
+            color: var(--text-secondary);
+            position: relative;
+        }
+
+        .divider::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 50%;
+            width: 100%;
+            height: 1px;
+            background: var(--border);
+        }
+
+        .divider span {
+            background: white;
+            padding: 0 10px;
+            position: relative;
+        }
+
+        .create-account-btn {
+            padding: 14px 32px;
+            background: var(--secondary);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 17px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.2s;
+            font-family: inherit;
+            display: block;
+            margin: 0 auto;
+        }
+
+        .create-account-btn:hover {
+            background: #36a420;
+        }
+
+        /* Main App - Hidden by default */
+        .main-app {
+            display: none;
+        }
+
+        /* Header */
+        .header {
+            background-color: var(--bg-primary);
+            box-shadow: 0 2px 4px var(--shadow);
+            padding: 8px 16px;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .header-left {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo {
+            font-size: 40px;
+            font-weight: 700;
+            color: var(--primary);
+            cursor: pointer;
+            letter-spacing: -2px;
+        }
+
+        .search-box {
+            background-color: var(--bg-secondary);
+            border: none;
+            border-radius: 50px;
+            padding: 10px 16px;
+            width: 240px;
+            outline: none;
+            font-family: inherit;
+            transition: width 0.3s;
+        }
+
+        .search-box:focus {
+            width: 300px;
+        }
+
+        .header-center {
+            display: flex;
+            gap: 8px;
+            flex: 1;
+            justify-content: center;
+            max-width: 600px;
+        }
+
+        .nav-item {
+            padding: 12px 40px;
+            cursor: pointer;
+            border-bottom: 3px solid transparent;
+            color: var(--text-secondary);
+            transition: all 0.2s;
+            font-size: 24px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .nav-item:hover {
+            background-color: var(--hover);
+            border-radius: 8px;
+        }
+
+        .nav-item.active {
+            color: var(--primary);
+            border-bottom-color: var(--primary);
+        }
+
+        .header-right {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .icon-btn {
+            width: 40px;
+            height: 40px;
+            background-color: var(--bg-tertiary);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: background-color 0.2s;
+            position: relative;
+            font-size: 20px;
+        }
+
+        .icon-btn:hover {
+            background-color: #d8dadf;
+        }
+
+        .notification-badge {
+            position: absolute;
+            top: -2px;
+            right: -2px;
+            background: #e41e3f;
+            color: white;
+            border-radius: 50%;
+            width: 18px;
+            height: 18px;
+            font-size: 11px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+        }
+
+        .user-profile-pic {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            cursor: pointer;
+            object-fit: cover;
+        }
+
+        /* Container */
+        .container {
+            display: flex;
+            max-width: 1680px;
+            margin: 20px auto;
+            gap: 20px;
+            padding: 0 16px;
+        }
+
+        /* Sidebar */
+        .sidebar {
+            width: 280px;
+            flex-shrink: 0;
+            position: sticky;
+            top: 80px;
+            height: fit-content;
+        }
+
+        .sidebar-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 10px 8px;
+            cursor: pointer;
+            border-radius: 8px;
+            transition: background-color 0.2s;
+            font-weight: 500;
+            color: var(--text-primary);
+        }
+
+        .sidebar-item:hover {
+            background-color: var(--hover);
+        }
+
+        .sidebar-icon {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            background-color: var(--bg-tertiary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+        }
+
+        /* Feed */
+        .feed {
+            flex: 1;
+            max-width: 680px;
+            margin: 0 auto;
+        }
+
+        /* Stories */
+        .stories {
+            background: white;
+            border-radius: 12px;
+            padding: 16px;
+            margin-bottom: 16px;
+            box-shadow: 0 2px 4px var(--shadow);
+            display: flex;
+            gap: 8px;
+            overflow-x: auto;
+        }
+
+        .story {
+            position: relative;
+            min-width: 112px;
+            height: 200px;
+            border-radius: 12px;
+            overflow: hidden;
+            cursor: pointer;
+            transition: transform 0.2s;
+        }
+
+        .story:hover {
+            transform: scale(1.05);
+        }
+
+        .story-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .story-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            padding: 12px 8px;
+            background: linear-gradient(transparent, rgba(0,0,0,0.7));
+            color: white;
+            font-weight: 600;
+            font-size: 14px;
+        }
+
+        .story-avatar {
+            position: absolute;
+            top: 8px;
+            left: 8px;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            border: 4px solid var(--primary);
+        }
+
+        /* Create Post */
+        .create-post {
+            background-color: var(--bg-primary);
+            border-radius: 12px;
+            padding: 16px;
+            margin-bottom: 16px;
+            box-shadow: 0 2px 4px var(--shadow);
+        }
+
+        .create-post-top {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 12px;
+        }
+
+        .user-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            object-fit: cover;
+        }
+
+        .create-post-input {
+            flex: 1;
+            background-color: var(--bg-secondary);
+            border: none;
+            border-radius: 50px;
+            padding: 12px 16px;
+            cursor: pointer;
+            outline: none;
+            font-family: inherit;
+            font-size: 16px;
+        }
+
+        .create-post-input:hover {
+            background-color: var(--bg-tertiary);
+        }
+
+        .create-post-actions {
+            display: flex;
+            justify-content: space-around;
+            border-top: 1px solid var(--border);
+            padding-top: 12px;
+        }
+
+        .post-action {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 12px;
+            cursor: pointer;
+            border-radius: 8px;
+            transition: background-color 0.2s;
+            color: var(--text-secondary);
+            font-weight: 600;
+        }
+
+        .post-action:hover {
+            background-color: var(--hover);
+        }
+
+        /* Posts */
+        .post {
+            background-color: var(--bg-primary);
+            border-radius: 12px;
+            margin-bottom: 16px;
+            box-shadow: 0 2px 4px var(--shadow);
+            animation: fadeIn 0.5s ease-out;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .post-header {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 16px;
+        }
+
+        .post-user-info {
+            flex: 1;
+        }
+
+        .post-username {
+            font-weight: 600;
+            color: var(--text-primary);
+            cursor: pointer;
+        }
+
+        .post-username:hover {
+            text-decoration: underline;
+        }
+
+        .post-time {
+            font-size: 13px;
+            color: var(--text-secondary);
+        }
+
+        .post-content {
+            padding: 0 16px 16px;
+            color: var(--text-primary);
+            line-height: 1.5;
+        }
+
+        .post-image {
+            width: 100%;
+            display: block;
+            cursor: pointer;
+            transition: filter 0.2s;
+        }
+
+        .post-image:hover {
+            filter: brightness(0.95);
+        }
+
+        .post-stats {
+            display: flex;
+            justify-content: space-between;
+            padding: 8px 16px;
+            color: var(--text-secondary);
+            font-size: 15px;
+        }
+
+        .post-stat {
+            cursor: pointer;
+        }
+
+        .post-stat:hover {
+            text-decoration: underline;
+        }
+
+        .post-actions {
+            display: flex;
+            border-top: 1px solid var(--border);
+            padding: 4px 0;
+        }
+
+        .post-action-btn {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 8px;
+            cursor: pointer;
+            color: var(--text-secondary);
+            font-weight: 600;
+            border-radius: 4px;
+            transition: background-color 0.2s;
+        }
+
+        .post-action-btn:hover {
+            background-color: var(--hover);
+        }
+
+        .post-action-btn.liked {
+            color: var(--primary);
+        }
+
+        .comments-section {
+            border-top: 1px solid var(--border);
+            padding: 12px 16px;
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease-out;
+        }
+
+        .comments-section.show {
+            max-height: 1000px;
+        }
+
+        .comment {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 12px;
+        }
+
+        .comment-content {
+            background: var(--bg-secondary);
+            padding: 8px 12px;
+            border-radius: 18px;
+            flex: 1;
+        }
+
+        .comment-author {
+            font-weight: 600;
+            font-size: 13px;
+            margin-bottom: 2px;
+        }
+
+        .comment-text {
+            font-size: 15px;
+            color: var(--text-primary);
+        }
+
+        .comment-actions {
+            display: flex;
+            gap: 12px;
+            margin-left: 56px;
+            font-size: 13px;
+            color: var(--text-secondary);
+            font-weight: 600;
+        }
+
+        .comment-action {
+            cursor: pointer;
+        }
+
+        .comment-action:hover {
+            text-decoration: underline;
+        }
+
+        .add-comment {
+            display: flex;
+            gap: 8px;
+            margin-top: 12px;
+        }
+
+        .comment-input {
+            flex: 1;
+            background: var(--bg-secondary);
+            border: none;
+            border-radius: 18px;
+            padding: 8px 12px;
+            outline: none;
+            font-family: inherit;
+            font-size: 15px;
+        }
+
+        /* Right Sidebar */
+        .right-sidebar {
+            width: 320px;
+            flex-shrink: 0;
+            position: sticky;
+            top: 80px;
+            height: fit-content;
+        }
+
+        .sidebar-section {
+            background-color: var(--bg-primary);
+            border-radius: 12px;
+            padding: 16px;
+            margin-bottom: 16px;
+            box-shadow: 0 2px 4px var(--shadow);
+        }
+
+        .section-header {
+            font-weight: 600;
+            color: var(--text-secondary);
+            margin-bottom: 12px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .contact-item, .friend-request {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px;
+            cursor: pointer;
+            border-radius: 8px;
+            transition: background-color 0.2s;
+            position: relative;
+        }
+
+        .contact-item:hover, .friend-request:hover {
+            background-color: var(--hover);
+        }
+
+        .online-indicator {
+            position: absolute;
+            bottom: 10px;
+            left: 28px;
+            width: 10px;
+            height: 10px;
+            background-color: #31a24c;
+            border: 2px solid white;
+            border-radius: 50%;
+        }
+
+        .friend-request-actions {
+            display: flex;
+            gap: 8px;
+            margin-top: 8px;
+        }
+
+        .accept-btn, .decline-btn {
+            flex: 1;
+            padding: 6px;
+            border: none;
+            border-radius: 6px;
+            font-weight: 600;
+            cursor: pointer;
+            font-family: inherit;
+            transition: background 0.2s;
+        }
+
+        .accept-btn {
+            background: var(--primary);
+            color: white;
+        }
+
+        .accept-btn:hover {
+            background: var(--primary-dark);
+        }
+
+        .decline-btn {
+            background: var(--bg-tertiary);
+            color: var(--text-primary);
+        }
+
+        .decline-btn:hover {
+            background: #d8dadf;
+        }
+
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: var(--overlay);
+            z-index: 2000;
+            align-items: center;
+            justify-content: center;
+            animation: fadeIn 0.2s;
+        }
+
+        .modal.show {
+            display: flex;
+        }
+
+        .modal-content {
+            background: white;
+            border-radius: 12px;
+            width: 90%;
+            max-width: 500px;
+            max-height: 90vh;
+            overflow-y: auto;
+            animation: slideIn 0.3s;
+        }
+
+        .modal-header {
+            padding: 16px;
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .modal-title {
+            font-size: 20px;
+            font-weight: 700;
+        }
+
+        .close-btn {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            background: var(--bg-tertiary);
+            border: none;
+            cursor: pointer;
+            font-size: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: background 0.2s;
+        }
+
+        .close-btn:hover {
+            background: #d8dadf;
+        }
+
+        .modal-body {
+            padding: 16px;
+        }
+
+        .modal-textarea {
+            width: 100%;
+            border: none;
+            outline: none;
+            font-family: inherit;
+            font-size: 24px;
+            resize: none;
+            min-height: 120px;
+        }
+
+        .post-submit-btn {
+            width: 100%;
+            padding: 12px;
+            background: var(--primary);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            margin-top: 12px;
+            font-family: inherit;
+            transition: background 0.2s;
+        }
+
+        .post-submit-btn:hover:not(:disabled) {
+            background: var(--primary-dark);
+        }
+
+        .post-submit-btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        /* Messenger */
+        .messenger {
+            position: fixed;
+            bottom: 0;
+            right: 80px;
+            width: 328px;
+            height: 455px;
+            background: white;
+            border-radius: 12px 12px 0 0;
+            box-shadow: 0 -2px 12px var(--shadow);
+            display: none;
+            flex-direction: column;
+            z-index: 1500;
+        }
+
+        .messenger.show {
+            display: flex;
+        }
+
+        .messenger-header {
+            padding: 12px 16px;
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: linear-gradient(90deg, var(--primary) 0%, #166fe5 100%);
+            border-radius: 12px 12px 0 0;
+            color: white;
+        }
+
+        .messenger-title {
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .messenger-body {
+            flex: 1;
+            overflow-y: auto;
+            padding: 12px;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .message {
+            max-width: 70%;
+            padding: 8px 12px;
+            border-radius: 18px;
+            word-wrap: break-word;
+        }
+
+        .message.sent {
+            background: var(--primary);
+            color: white;
+            align-self: flex-end;
+            border-bottom-right-radius: 4px;
+        }
+
+        .message.received {
+            background: var(--bg-tertiary);
+            color: var(--text-primary);
+            align-self: flex-start;
+            border-bottom-left-radius: 4px;
+        }
+
+        .messenger-input-container {
+            padding: 12px;
+            border-top: 1px solid var(--border);
+            display: flex;
+            gap: 8px;
+        }
+
+        .messenger-input {
+            flex: 1;
+            background: var(--bg-secondary);
+            border: none;
+            border-radius: 18px;
+            padding: 8px 12px;
+            outline: none;
+            font-family: inherit;
+        }
+
+        .send-btn {
+            width: 36px;
+            height: 36px;
+            background: var(--primary);
+            border: none;
+            border-radius: 50%;
+            color: white;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: background 0.2s;
+        }
+
+        .send-btn:hover {
+            background: var(--primary-dark);
+        }
+
+        /* Responsive */
+        @media (max-width: 1200px) {
+            .right-sidebar {
+                display: none;
+            }
+        }
+
+        @media (max-width: 900px) {
+            .sidebar {
+                display: none;
+            }
+            .login-container {
+                flex-direction: column;
+                gap: 40px;
+                text-align: center;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .header-center {
+                display: none;
+            }
+            .search-box {
+                width: 120px;
+            }
+            .login-left h1 {
+                font-size: 42px;
+            }
+            .login-left p {
+                font-size: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Login Page -->
+    <div class="login-page" id="loginPage">
+        <div class="login-container">
+            <div class="login-left">
+                <h1>socialbook</h1>
+                <p>Connect with friends and the world around you on SocialBook.</p>
+            </div>
+            <div class="login-box">
+                <input type="text" id="loginEmail" placeholder="Email or phone number">
+                <input type="password" id="loginPassword" placeholder="Password">
+                <button class="login-btn" onclick="login()">Log In</button>
+                <div class="divider"><span>or</span></div>
+                <button class="create-account-btn" onclick="showSignup()">Create New Account</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main App -->
+    <div class="main-app" id="mainApp">
+        <!-- Header -->
+        <div class="header">
+            <div class="header-left">
+                <div class="logo" onclick="location.reload()">socialbook</div>
+                <input type="text" class="search-box" placeholder="Search SocialBook" id="searchBox">
+            </div>
+            <div class="header-center">
+                <div class="nav-item active" onclick="setActiveNav(this)">🏠</div>
+                <div class="nav-item" onclick="setActiveNav(this)">👥</div>
+                <div class="nav-item" onclick="setActiveNav(this)">📺</div>
+                <div class="nav-item" onclick="setActiveNav(this)">🏪</div>
+                <div class="nav-item" onclick="setActiveNav(this)">🎮</div>
+            </div>
+            <div class="header-right">
+                <div class="icon-btn" onclick="alert('Create menu')">➕</div>
+                <div class="icon-btn" onclick="toggleMessenger()">
+                    💬
+                    <span class="notification-badge" id="msgBadge">3</span>
+                </div>
+                <div class="icon-btn" onclick="alert('Notifications')">
+                    🔔
+                    <span class="notification-badge" id="notifBadge">5</span>
+                </div>
+                <img src="data:image/svg+xml,%3Csvg width='40' height='40' xmlns='http://www.w3.org/2000/svg'%3E%3Ccircle cx='20' cy='20' r='20' fill='%23667eea'/%3E%3Ctext x='50%25' y='50%25' dominant-baseline='middle' text-anchor='middle' font-family='Arial' font-size='18' fill='white' font-weight='bold'%3EYou%3C/text%3E%3C/svg%3E" 
+                     class="user-profile-pic" onclick="logout()" title="Click to logout">
+            </div>
+        </div>
+
+        <!-- Main Container -->
+        <div class="container">
+            <!-- Left Sidebar -->
+            <div class="sidebar">
+                <div class="sidebar-item">
+                    <img src="data:image/svg+xml,%3Csvg width='36' height='36' xmlns='http://www.w3.org/2000/svg'%3E%3Ccircle cx='18' cy='18' r='18' fill='%23667eea'/%3E%3Ctext x='50%25' y='50%25' dominant-baseline='middle' text-anchor='middle' font-family='Arial' font-size='16' fill='white' font-weight='bold'%3EYou%3C/text%3E%3C/svg%3E" 
+                         class="user-avatar">
+                    <span id="sidebarUsername"><strong>Your Name</strong></span>
+                </div>
+                <div class="sidebar-item">
+                    <div class="sidebar-icon">👥</div>
+                    <span>Friends</span>
+                </div>
+                <div class="sidebar-item">
+                    <div class="sidebar-icon">⏰</div>
+                    <span>Memories</span>
+                </div>
+                <div class="sidebar-item">
+                    <div class="sidebar-icon">📁</div>
+                    <span>Saved</span>
+                </div>
+                <div class="sidebar-item">
+                    <div class="sidebar-icon">👨‍👩‍👧‍👦</div>
+                    <span>Groups</span>
+                </div>
+                <div class="sidebar-item">
+                    <div class="sidebar-icon">📺</div>
+                    <span>Video</span>
+                </div>
+                <div class="sidebar-item">
+                    <div class="sidebar-icon">🏪</div>
+                    <span>Marketplace</span>
+                </div>
+                <div class="sidebar-item">
+                    <div class="sidebar-icon">📅</div>
+                    <span>Events</span>
+                </div>
+                <div class="sidebar-item">
+                    <div class="sidebar-icon">⚙️</div>
+                    <span>Settings</span>
+                </div>
+            </div>
+
+            <!-- Feed -->
+            <div class="feed">
+                <!-- Stories -->
+                <div class="stories">
+                    <div class="story" onclick="alert('View story')">
+                        <img src="data:image/svg+xml,%3Csvg width='112' height='200' xmlns='http://www.w3.org/2000/svg'%3E%3Cdefs%3E%3ClinearGradient id='g1' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' style='stop-color:%23667eea;stop-opacity:1' /%3E%3Cstop offset='100%25' style='stop-color:%23764ba2;stop-opacity:1' /%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='112' height='200' fill='url(%23g1)'/%3E%3C/svg%3E" 
+                             class="story-img">
+                        <img src="data:image/svg+xml,%3Csvg width='40' height='40' xmlns='http://www.w3.org/2000/svg'%3E%3Ccircle cx='20' cy='20' r='18' fill='white'/%3E%3Ccircle cx='20' cy='20' r='16' fill='%23667eea'/%3E%3Ctext x='50%25' y='50%25' dominant-baseline='middle' text-anchor='middle' font-family='Arial' font-size='16' fill='white' font-weight='bold'%3E%2B%3C/text%3E%3C/svg%3E" 
+                             class="story-avatar">
+                        <div class="story-overlay">Create story</div>
+                    </div>
+                    <div class="story" onclick="alert('View Sarah story')">
+                        <img src="data:image/svg+xml,%3Csvg width='112' height='200' xmlns='http://www.w3.org/2000/svg'%3E%3Cdefs%3E%3ClinearGradient id='g2' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' style='stop-color:%23f093fb;stop-opacity:1' /%3E%3Cstop offset='100%25' style='stop-color:%23f5576c;stop-opacity:1' /%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='112' height='200' fill='url(%23g2)'/%3E%3C/svg%3E" 
+                             class="story-img">
+                        <img src="data:image/svg+xml,%3Csvg width='40' height='40' xmlns='http://www.w3.org/2000/svg'%3E%3Ccircle cx='20' cy='20' r='20' fill='%23f093fb'/%3E%3Ctext x='50%25' y='50%25' dominant-baseline='middle' text-anchor='middle' font-family='Arial' font-size='16' fill='white' font-weight='bold'%3ES%3C/text%3E%3C/svg%3E" 
+                             class="story-avatar">
+                        <div class="story-overlay">Sarah</div>
+                    </div>
+                    <div class="story" onclick="alert('View Mike story')">
+                        <img src="data:image/svg+xml,%3Csvg width='112' height='200' xmlns='http://www.w3.org/2000/svg'%3E%3Cdefs%3E%3ClinearGradient id='g3' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' style='stop-color:%234facfe;stop-opacity:1' /%3E%3Cstop offset='100%25' style='stop-color:%2300f2fe;stop-opacity:1' /%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='112' height='200' fill='url(%23g3)'/%3E%3C/svg%3E" 
+                             class="story-img">
+                        <img src="data:image/svg+xml,%3Csvg width='40' height='40' xmlns='http://www.w3.org/2000/svg'%3E%3Ccircle cx='20' cy='20' r='20' fill='%234facfe'/%3E%3Ctext x='50%25' y='50%25' dominant-baseline='middle' text-anchor='middle' font-family='Arial' font-size='16' fill='white' font-weight='bold'%3EM%3C/text%3E%3C/svg%3E" 
+                             class="story-avatar">
+                        <div class="story-overlay">Mike</div>
+                    </div>
+                    <div class="story" onclick="alert('View Emma story')">
+                        <img src="data:image/svg+xml,%3Csvg width='112' height='200' xmlns='http://www.w3.org/2000/svg'%3E%3Cdefs%3E%3ClinearGradient id='g4' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' style='stop-color:%2343e97b;stop-opacity:1' /%3E%3Cstop offset='100%25' style='stop-color:%2338f9d7;stop-opacity:1' /%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='112' height='200' fill='url(%23g4)'/%3E%3C/svg%3E" 
+                             class="story-img">
+                        <img src="data:image/svg+xml,%3Csvg width='40' height='40' xmlns='http://www.w3.org/2000/svg'%3E%3Ccircle cx='20' cy='20' r='20' fill='%2343e97b'/%3E%3Ctext x='50%25' y='50%25' dominant-baseline='middle' text-anchor='middle' font-family='Arial' font-size='16' fill='white' font-weight='bold'%3EE%3C/text%3E%3C/svg%3E" 
+                             class="story-avatar">
+                        <div class="story-overlay">Emma</div>
+                    </div>
+                    <div class="story" onclick="alert('View Alex story')">
+                        <img src="data:image/svg+xml,%3Csvg width='112' height='200' xmlns='http://www.w3.org/2000/svg'%3E%3Cdefs%3E%3ClinearGradient id='g5' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' style='stop-color:%23fa709a;stop-opacity:1' /%3E%3Cstop offset='100%25' style='stop-color:%23fee140;stop-opacity:1' /%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='112' height='200' fill='url(%23g5)'/%3E%3C/svg%3E" 
+                             class="story-img">
+                        <img src="data:image/svg+xml,%3Csvg width='40' height='40' xmlns='http://www.w3.org/2000/svg'%3E%3Ccircle cx='20' cy='20' r='20' fill='%23fa709a'/%3E%3Ctext x='50%25' y='50%25' dominant-baseline='middle' text-anchor='middle' font-family='Arial' font-size='16' fill='white' font-weight='bold'%3EA%3C/text%3E%3C/svg%3E" 
+                             class="story-avatar">
+                        <div class="story-overlay">Alex</div>
+                    </div>
+                </div>
+
+                <!-- Create Post -->
+                <div class="create-post">
+                    <div class="create-post-top">
+                        <img src="data:image/svg+xml,%3Csvg width='40' height='40' xmlns='http://www.w3.org/2000/svg'%3E%3Ccircle cx='20' cy='20' r='20' fill='%23667eea'/%3E%3Ctext x='50%25' y='50%25' dominant-baseline='middle' text-anchor='middle' font-family='Arial' font-size='18' fill='white' font-weight='bold'%3EYou%3C/text%3E%3C/svg%3E" 
+                             class="user-avatar">
+                        <input type="text" class="create-post-input" placeholder="What's on your mind?" onclick="openCreatePostModal()">
+                    </div>
+                    <div class="create-post-actions">
+                        <div class="post-action" onclick="openCreatePostModal()">
+                            <span style="color: #f3425f;">🎥</span>
+                            <span>Live video</span>
+                        </div>
+                        <div class="post-action" onclick="openCreatePostModal()">
+                            <span style="color: #45bd62;">📷</span>
+                            <span>Photo/video</span>
+                        </div>
+                        <div class="post-action" onclick="openCreatePostModal()">
+                            <span style="color: #f7b928;">😊</span>
+                            <span>Feeling/activity</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Posts Container -->
+                <div id="postsContainer"></div>
+            </div>
+
+            <!-- Right Sidebar -->
+            <div class="right-sidebar">
+                <!-- Friend Requests -->
+                <div class="sidebar-section" id="friendRequestsSection">
+                    <div class="section-header">
+                        Friend Requests
+                        <span style="color: var(--primary); cursor: pointer;">See all</span>
+                    </div>
+                    <div id="friendRequestsList"></div>
+                </div>
+
+                <!-- Contacts -->
+                <div class="sidebar-section">
+                    <div class="section-header">
+                        Contacts
+                    </div>
+                    <div id="contactsList"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Create Post Modal -->
+    <div class="modal" id="createPostModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <div class="modal-title">Create post</div>
+                <button class="close-btn" onclick="closeCreatePostModal()">✕</button>
+            </div>
+            <div class="modal-body">
+                <div style="display: flex; align-items: center; gap: 8px; margin-bottom: 16px;">
+                    <img src="data:image/svg+xml,%3Csvg width='40' height='40' xmlns='http://www.w3.org/2000/svg'%3E%3Ccircle cx='20' cy='20' r='20' fill='%23667eea'/%3E%3Ctext x='50%25' y='50%25' dominant-baseline='middle' text-anchor='middle' font-family='Arial' font-size='18' fill='white' font-weight='bold'%3EYou%3C/text%3E%3C/svg%3E" 
+                         class="user-avatar">
+                    <div>
+                        <div style="font-weight: 600;" id="modalUsername">Your Name</div>
+                        <div style="font-size: 13px; color: var(--text-secondary);">🌍 Public</div>
+                    </div>
+                </div>
+                <textarea class="modal-textarea" id="postTextarea" placeholder="What's on your mind?"></textarea>
+                <button class="post-submit-btn" onclick="createPost()">Post</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Messenger -->
+    <div class="messenger" id="messenger">
+        <div class="messenger-header">
+            <div class="messenger-title">
+                <img src="data:image/svg+xml,%3Csvg width='32' height='32' xmlns='http://www.w3.org/2000/svg'%3E%3Ccircle cx='16' cy='16' r='16' fill='%23f093fb'/%3E%3Ctext x='50%25' y='50%25' dominant-baseline='middle' text-anchor='middle' font-family='Arial' font-size='14' fill='white' font-weight='bold'%3ES%3C/text%3E%3C/svg%3E" 
+                     style="width: 32px; height: 32px; border-radius: 50%;">
+                Sarah Wilson
+            </div>
+            <button class="close-btn" onclick="toggleMessenger()" style="background: rgba(255,255,255,0.3); color: white;">✕</button>
+        </div>
+        <div class="messenger-body" id="messengerBody">
+            <div class="message received">Hey! How are you?</div>
+            <div class="message sent">I'm doing great! Just working on a project.</div>
+            <div class="message received">That's awesome! What kind of project?</div>
+        </div>
+        <div class="messenger-input-container">
+            <input type="text" class="messenger-input" id="messengerInput" placeholder="Aa">
+            <button class="send-btn" onclick="sendMessage()">➤</button>
+        </div>
+    </div>
+
+    <script>
+        // App State
+        let currentUser = null;
+        let posts = [];
+        let friendRequests = [];
+        let contacts = [];
+
+        // Initialize app
+        function initApp() {
+            // Load data from localStorage or create default data
+            const savedUser = localStorage.getItem('currentUser');
+            const savedPosts = localStorage.getItem('posts');
+            const savedFriendRequests = localStorage.getItem('friendRequests');
+            const savedContacts = localStorage.getItem('contacts');
+
+            if (savedUser) {
+                currentUser = JSON.parse(savedUser);
+            } else {
+                currentUser = {
+                    name: 'Your Name',
+                    email: 'demo@socialbook.com',
+                    avatar: 'You'
+                };
+                localStorage.setItem('currentUser', JSON.stringify(currentUser));
+            }
+
+            if (savedPosts) {
+                posts = JSON.parse(savedPosts);
+            } else {
+                posts = [
+                    {
+                        id: 1,
+                        author: 'John Doe',
+                        avatar: 'J',
+                        time: '2 hours ago',
+                        content: 'Just finished building an amazing project! Feeling accomplished 🚀',
+                        image: true,
+                        likes: 245,
+                        comments: [
+                            { author: 'Sarah', avatar: 'S', text: 'Congratulations! 🎉', time: '1h' },
+                            { author: 'Mike', avatar: 'M', text: 'Well done!', time: '30m' }
+                        ],
+                        shares: 18,
+                        liked: false
+                    },
+                    {
+                        id: 2,
+                        author: 'Jane Smith',
+                        avatar: 'JS',
+                        time: '5 hours ago',
+                        content: 'Beautiful sunset at the beach today! 🌅 Nature never disappoints.',
+                        image: true,
+                        likes: 432,
+                        comments: [
+                            { author: 'Emma', avatar: 'E', text: 'Stunning photo!', time: '2h' }
+                        ],
+                        shares: 45,
+                        liked: false
+                    },
+                    {
+                        id: 3,
+                        author: 'Mike Johnson',
+                        avatar: 'MJ',
+                        time: 'Yesterday',
+                        content: 'Excited to announce that I\'ve started my new job as a software developer! 💻 Thank you to everyone who supported me during this journey. #NewBeginnings #SoftwareDeveloper',
+                        image: false,
+                        likes: 523,
+                        comments: [],
+                        shares: 23,
+                        liked: false
+                    }
+                ];
+                localStorage.setItem('posts', JSON.stringify(posts));
+            }
+
+            if (savedFriendRequests) {
+                friendRequests = JSON.parse(savedFriendRequests);
+            } else {
+                friendRequests = [
+                    { name: 'Alex Turner', avatar: 'AT', mutualFriends: 5 },
+                    { name: 'Sophie Chen', avatar: 'SC', mutualFriends: 12 }
+                ];
+                localStorage.setItem('friendRequests', JSON.stringify(friendRequests));
+            }
+
+            if (savedContacts) {
+                contacts = JSON.parse(savedContacts);
+            } else {
+                contacts = [
+                    { name: 'Sarah Wilson', avatar: 'S', online: true },
+                    { name: 'David Brown', avatar: 'D', online: true },
+                    { name: 'Emily Davis', avatar: 'E', online: false },
+                    { name: 'Chris Miller', avatar: 'C', online: true },
+                    { name: 'Lisa Anderson', avatar: 'L', online: false },
+                    { name: 'Tom Garcia', avatar: 'T', online: true }
+                ];
+                localStorage.setItem('contacts', JSON.stringify(contacts));
+            }
+
+            updateUI();
+        }
+
+        // Login
+        function login() {
+            const email = document.getElementById('loginEmail').value;
+            const password = document.getElementById('loginPassword').value;
+
+            if (!email || !password) {
+                alert('Please enter email and password');
+                return;
+            }
+
+            // Simulate login
+            document.getElementById('loginPage').style.display = 'none';
+            document.getElementById('mainApp').style.display = 'block';
+            
+            initApp();
+        }
+
+        // Signup
+        function showSignup() {
+            const name = prompt('Enter your name:');
+            if (name) {
+                currentUser = {
+                    name: name,
+                    email: 'user@socialbook.com',
+                    avatar: name.charAt(0).toUpperCase()
+                };
+                localStorage.setItem('currentUser', JSON.stringify(currentUser));
+                
+                document.getElementById('loginPage').style.display = 'none';
+                document.getElementById('mainApp').style.display = 'block';
+                initApp();
+            }
+        }
+
+        // Logout
+        function logout() {
+            if (confirm('Are you sure you want to log out?')) {
+                document.getElementById('mainApp').style.display = 'none';
+                document.getElementById('loginPage').style.display = 'flex';
+                document.getElementById('loginEmail').value = '';
+                document.getElementById('loginPassword').value = '';
+            }
+        }
+
+        // Update UI
+        function updateUI() {
+            // Update username displays
+            document.getElementById('sidebarUsername').innerHTML = `<strong>${currentUser.name}</strong>`;
+            document.getElementById('modalUsername').textContent = currentUser.name;
+
+            // Render posts
+            renderPosts();
+            
+            // Render friend requests
+            renderFriendRequests();
+            
+            // Render contacts
+            renderContacts();
+        }
+
+        // Render posts
+        function renderPosts() {
+            const container = document.getElementById('postsContainer');
+            container.innerHTML = '';
+
+            posts.forEach(post => {
+                const postEl = document.createElement('div');
+                postEl.className = 'post';
+                postEl.innerHTML = `
+                    <div class="post-header">
+                        <img src="data:image/svg+xml,%3Csvg width='40' height='40' xmlns='http://www.w3.org/2000/svg'%3E%3Ccircle cx='20' cy='20' r='20' fill='%23${getColorForAvatar(post.avatar)}'/%3E%3Ctext x='50%25' y='50%25' dominant-baseline='middle' text-anchor='middle' font-family='Arial' font-size='16' fill='white' font-weight='bold'%3E${post.avatar}%3C/text%3E%3C/svg%3E" 
+                             class="user-avatar">
+                        <div class="post-user-info">
+                            <div class="post-username">${post.author}</div>
+                            <div class="post-time">${post.time} · 🌍</div>
+                        </div>
+                        <div class="icon-btn">⋯</div>
+                    </div>
+                    <div class="post-content">
+                        <p>${post.content}</p>
+                    </div>
+                    ${post.image ? `<img src="data:image/svg+xml,%3Csvg width='680' height='400' xmlns='http://www.w3.org/2000/svg'%3E%3Crect width='680' height='400' fill='%23${getColorForAvatar(post.avatar)}'/%3E%3Ctext x='50%25' y='50%25' dominant-baseline='middle' text-anchor='middle' font-family='Arial' font-size='24' fill='white'%3EPost Image%3C/text%3E%3C/svg%3E" alt="Post image" class="post-image">` : ''}
+                    <div class="post-stats">
+                        <span class="post-stat">👍❤️ ${post.likes}</span>
+                        <span class="post-stat">${post.comments.length} comments · ${post.shares} shares</span>
+                    </div>
+                    <div class="post-actions">
+                        <div class="post-action-btn ${post.liked ? 'liked' : ''}" onclick="toggleLike(${post.id})">
+                            <span>👍</span>
+                            <span>Like</span>
+                        </div>
+                        <div class="post-action-btn" onclick="toggleComments(${post.id})">
+                            <span>💬</span>
+                            <span>Comment</span>
+                        </div>
+                        <div class="post-action-btn" onclick="sharePost(${post.id})">
+                            <span>↗️</span>
+                            <span>Share</span>
+                        </div>
+                    </div>
+                    <div class="comments-section" id="comments-${post.id}">
+                        ${post.comments.map(comment => `
+                            <div class="comment">
+                                <img src="data:image/svg+xml,%3Csvg width='36' height='36' xmlns='http://www.w3.org/2000/svg'%3E%3Ccircle cx='18' cy='18' r='18' fill='%23${getColorForAvatar(comment.avatar)}'/%3E%3Ctext x='50%25' y='50%25' dominant-baseline='middle' text-anchor='middle' font-family='Arial' font-size='14' fill='white' font-weight='bold'%3E${comment.avatar}%3C/text%3E%3C/svg%3E" 
+                                     class="user-avatar">
+                                <div class="comment-content">
+                                    <div class="comment-author">${comment.author}</div>
+                                    <div class="comment-text">${comment.text}</div>
+                                </div>
+                            </div>
+                            <div class="comment-actions">
+                                <span class="comment-action">Like</span>
+                                <span class="comment-action">Reply</span>
+                                <span>${comment.time}</span>
+                            </div>
+                        `).join('')}
+                        <div class="add-comment">
+                            <img src="data:image/svg+xml,%3Csvg width='36' height='36' xmlns='http://www.w3.org/2000/svg'%3E%3Ccircle cx='18' cy='18' r='18' fill='%23667eea'/%3E%3Ctext x='50%25' y='50%25' dominant-baseline='middle' text-anchor='middle' font-family='Arial' font-size='14' fill='white' font-weight='bold'%3E${currentUser.avatar}%3C/text%3E%3C/svg%3E" 
+                                 class="user-avatar">
+                            <input type="text" class="comment-input" placeholder="Write a comment..." onkeypress="handleCommentKeyPress(event, ${post.id})">
+                        </div>
+                    </div>
+                `;
+                container.appendChild(postEl);
+            });
+        }
+
+        // Render friend requests
+        function renderFriendRequests() {
+            const container = document.getElementById('friendRequestsList');
+            if (friendRequests.length === 0) {
+                document.getElementById('friendRequestsSection').style.display = 'none';
+                return;
+            }
+
+            container.innerHTML = friendRequests.map((request, index) => `
+                <div class="friend-request">
+                    <div style="display: flex; align-items: center; gap: 8px; flex: 1;">
+                        <img src="data:image/svg+xml,%3Csvg width='60' height='60' xmlns='http://www.w3.org/2000/svg'%3E%3Ccircle cx='30' cy='30' r='30' fill='%23${getColorForAvatar(request.avatar)}'/%3E%3Ctext x='50%25' y='50%25' dominant-baseline='middle' text-anchor='middle' font-family='Arial' font-size='20' fill='white' font-weight='bold'%3E${request.avatar}%3C/text%3E%3C/svg%3E" 
+                             style="width: 60px; height: 60px; border-radius: 50%;">
+                        <div>
+                            <div style="font-weight: 600;">${request.name}</div>
+                            <div style="font-size: 13px; color: var(--text-secondary);">${request.mutualFriends} mutual friends</div>
+                            <div class="friend-request-actions">
+                                <button class="accept-btn" onclick="acceptFriendRequest(${index})">Confirm</button>
+                                <button class="decline-btn" onclick="declineFriendRequest(${index})">Delete</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // Render contacts
+        function renderContacts() {
+            const container = document.getElementById('contactsList');
+            container.innerHTML = contacts.map(contact => `
+                <div class="contact-item" onclick="openMessenger('${contact.name}')">
+                    <img src="data:image/svg+xml,%3Csvg width='36' height='36' xmlns='http://www.w3.org/2000/svg'%3E%3Ccircle cx='18' cy='18' r='18' fill='%23${getColorForAvatar(contact.avatar)}'/%3E%3Ctext x='50%25' y='50%25' dominant-baseline='middle' text-anchor='middle' font-family='Arial' font-size='14' fill='white' font-weight='bold'%3E${contact.avatar}%3C/text%3E%3C/svg%3E" 
+                         class="user-avatar">
+                    <span>${contact.name}</span>
+                    ${contact.online ? '<div class="online-indicator"></div>' : ''}
+                </div>
+            `).join('');
+        }
+
+        // Helper functions
+        function getColorForAvatar(avatar) {
+            const colors = ['667eea', 'f093fb', '4facfe', '43e97b', 'fa709a', 'ff6b6b', '4ecdc4'];
+            const hash = avatar.split('').reduce((acc, char) => acc + char.charCodeAt(0), 0);
+            return colors[hash % colors.length];
+        }
+
+        function setActiveNav(element) {
+            document.querySelectorAll('.nav-item').forEach(item => item.classList.remove('active'));
+            element.classList.add('active');
+        }
+
+        // Create post modal
+        function openCreatePostModal() {
+            document.getElementById('createPostModal').classList.add('show');
+            document.getElementById('postTextarea').focus();
+        }
+
+        function closeCreatePostModal() {
+            document.getElementById('createPostModal').classList.remove('show');
+            document.getElementById('postTextarea').value = '';
+        }
+
+        // Create post
+        function createPost() {
+            const content = document.getElementById('postTextarea').value.trim();
+            if (!content) {
+                alert('Please write something!');
+                return;
+            }
+
+            const newPost = {
+                id: Date.now(),
+                author: currentUser.name,
+                avatar: currentUser.avatar,
+                time: 'Just now',
+                content: content,
+                image: false,
+                likes: 0,
+                comments: [],
+                shares: 0,
+                liked: false
+            };
+
+            posts.unshift(newPost);
+            localStorage.setItem('posts', JSON.stringify(posts));
+            
+            closeCreatePostModal();
+            renderPosts();
+        }
+
+        // Like post
+        function toggleLike(postId) {
+            const post = posts.find(p => p.id === postId);
+            if (post) {
+                post.liked = !post.liked;
+                post.likes += post.liked ? 1 : -1;
+                localStorage.setItem('posts', JSON.stringify(posts));
+                renderPosts();
+            }
+        }
+
+        // Toggle comments
+        function toggleComments(postId) {
+            const commentsSection = document.getElementById(`comments-${postId}`);
+            commentsSection.classList.toggle('show');
+        }
+
+        // Handle comment
+        function handleCommentKeyPress(event, postId) {
+            if (event.key === 'Enter') {
+                const input = event.target;
+                const text = input.value.trim();
+                if (text) {
+                    const post = posts.find(p => p.id === postId);
+                    if (post) {
+                        post.comments.push({
+                            author: currentUser.name,
+                            avatar: currentUser.avatar,
+                            text: text,
+                            time: 'Just now'
+                        });
+                        localStorage.setItem('posts', JSON.stringify(posts));
+                        input.value = '';
+                        renderPosts();
+                        toggleComments(postId);
+                    }
+                }
+            }
+        }
+
+        // Share post
+        function sharePost(postId) {
+            alert('Post shared! (This would normally open a share dialog)');
+            const post = posts.find(p => p.id === postId);
+            if (post) {
+                post.shares++;
+                localStorage.setItem('posts', JSON.stringify(posts));
+                renderPosts();
+            }
+        }
+
+        // Friend requests
+        function acceptFriendRequest(index) {
+            const request = friendRequests[index];
+            contacts.push({
+                name: request.name,
+                avatar: request.avatar,
+                online: Math.random() > 0.5
+            });
+            friendRequests.splice(index, 1);
+            
+            localStorage.setItem('friendRequests', JSON.stringify(friendRequests));
+            localStorage.setItem('contacts', JSON.stringify(contacts));
+            
+            renderFriendRequests();
+            renderContacts();
+            
+            alert(`You are now friends with ${request.name}!`);
+        }
+
+        function declineFriendRequest(index) {
+            friendRequests.splice(index, 1);
+            localStorage.setItem('friendRequests', JSON.stringify(friendRequests));
+            renderFriendRequests();
+        }
+
+        // Messenger
+        function toggleMessenger() {
+            document.getElementById('messenger').classList.toggle('show');
+        }
+
+        function openMessenger(name) {
+            document.querySelector('.messenger-title').innerHTML = `
+                <img src="data:image/svg+xml,%3Csvg width='32' height='32' xmlns='http://www.w3.org/2000/svg'%3E%3Ccircle cx='16' cy='16' r='16' fill='%23f093fb'/%3E%3Ctext x='50%25' y='50%25' dominant-baseline='middle' text-anchor='middle' font-family='Arial' font-size='14' fill='white' font-weight='bold'%3E${name.charAt(0)}%3C/text%3E%3C/svg%3E" 
+                     style="width: 32px; height: 32px; border-radius: 50%;">
+                ${name}
+            `;
+            document.getElementById('messenger').classList.add('show');
+        }
+
+        function sendMessage() {
+            const input = document.getElementById('messengerInput');
+            const text = input.value.trim();
+            if (text) {
+                const messageEl = document.createElement('div');
+                messageEl.className = 'message sent';
+                messageEl.textContent = text;
+                document.getElementById('messengerBody').appendChild(messageEl);
+                input.value = '';
+                
+                // Scroll to bottom
+                document.getElementById('messengerBody').scrollTop = 
+                    document.getElementById('messengerBody').scrollHeight;
+                
+                // Simulate response after 2 seconds
+                setTimeout(() => {
+                    const replyEl = document.createElement('div');
+                    replyEl.className = 'message received';
+                    replyEl.textContent = 'Thanks for your message!';
+                    document.getElementById('messengerBody').appendChild(replyEl);
+                    document.getElementById('messengerBody').scrollTop = 
+                        document.getElementById('messengerBody').scrollHeight;
+                }, 2000);
+            }
+        }
+
+        // Allow Enter key to send message
+        document.addEventListener('DOMContentLoaded', () => {
+            document.getElementById('messengerInput')?.addEventListener('keypress', (e) => {
+                if (e.key === 'Enter') {
+                    sendMessage();
+                }
+            });
+        });
+
+        // Search functionality
+        document.getElementById('searchBox')?.addEventListener('input', (e) => {
+            const query = e.target.value.toLowerCase();
+            if (query.length > 2) {
+                console.log('Searching for:', query);
+                // Implement search functionality here
+            }
+        });
+    </script>
+</body>
+</html>
